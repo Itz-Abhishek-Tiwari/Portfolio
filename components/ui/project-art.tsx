@@ -1,109 +1,66 @@
 import type { Content } from '@/lib/content';
-import { MapPin, CalendarDays, Check, ArrowUpRight } from 'lucide-react';
+import { Layers, FileText, Check, ArrowUpRight } from 'lucide-react';
 type Project = Content['projects'][number];
 export function ProjectArt({ project: p }: { project: Project }) {
-  if (p.id === 'wasalt')
+  if (p.id === 'zsyio-suite' || p.id === 'resume-studio') {
+    const suite = p.id === 'zsyio-suite';
+    const items = suite
+      ? [
+          ['Flow & Canvas', 'Projects and shared knowledge'],
+          ['People & Console', 'Your team, connected'],
+          ['Pulse & Recruit', 'Sales and hiring pipelines']
+        ]
+      : [
+          ['Resume editor', 'Write with a live preview'],
+          ['Job match', 'Tailor to your next role'],
+          ['Applications', 'Keep every follow-up in view']
+        ];
     return (
-      <div className="product-cover property-cover">
-        <span className="product-caption">INTERFACE STUDY / CONCEPTUAL</span>
-        <div className="product-device">
-          <div className="device-bar" />
-          <div className="device-header">
-            <span>Explore properties</span>
-            <MapPin size={16} />
-          </div>
-          <div className="device-search">Search a location</div>
-          <div className="device-map">
-            <svg viewBox="0 0 200 210" aria-hidden="true">
-              <path
-                d="M0 35 200 100M-20 170 220 40M20 0 140 210M150 -20 35 230"
-                stroke="var(--device-road)"
-                strokeWidth="16"
-                fill="none"
-              />
-              {[
-                [20, 35],
-                [80, 12],
-                [125, 58],
-                [30, 115],
-                [120, 135],
-                [155, 170]
-              ].map(([x, y], i) => (
-                <rect key={i} x={x} y={y} width="30" height="25" rx="3" fill="var(--device-block)" />
-              ))}
-              <circle cx="103" cy="99" r="20" fill="var(--device-highlight)" opacity=".15" />
-              <circle cx="103" cy="99" r="7" fill="var(--device-highlight)" />
-            </svg>
-            <div className="map-prompt">
-              <MapPin size={12} />
-              Saudi Arabia
-            </div>
-          </div>
-          <div className="device-footer">
-            <span>Map</span>
-            <span>Saved</span>
-            <span>Profile</span>
-          </div>
-        </div>
-        <div className="cover-note">
-          <span>Wasalt</span>
-          <p>
-            Search.
-            <br />
-            Locate.
-            <br />
-            Explore.
-          </p>
-          <small>REACT NATIVE / PROPERTY DISCOVERY</small>
-        </div>
-      </div>
-    );
-  if (p.id === 'mtp')
-    return (
-      <div className="product-cover task-cover">
+      <div className={`product-cover ${suite ? 'property-cover' : 'task-cover'}`}>
         <span className="product-caption">INTERFACE STUDY / CONCEPTUAL</span>
         <div className="cover-note">
-          <span>My Ticket Partner</span>
+          <span>{p.title}</span>
           <p>
-            Keep the day
+            {suite ? 'One workspace.' : 'Your next role.'}
             <br />
-            in motion.
+            {suite ? 'Six connected apps.' : 'A clearer story.'}
           </p>
-          <small>TASKS / SCHEDULING / STATE</small>
+          <small>{suite ? 'PROJECTS / PEOPLE / PIPELINES' : 'WRITE / MATCH / APPLY'}</small>
         </div>
         <div className="product-device">
           <div className="device-bar" />
           <div className="device-header">
-            <span>Your workspace</span>
-            <CalendarDays size={16} />
+            <span>{suite ? 'Your workspace' : 'Your resume studio'}</span>
+            {suite ? <Layers size={16} /> : <FileText size={16} />}
           </div>
-          <div className="device-day">The plan for today</div>
-          {['Task assignment', 'Scheduling', 'API synchronization'].map((t, i) => (
-            <div className="device-task" key={t}>
+          <div className="device-day">{suite ? 'Everything, together' : 'Make your experience count'}</div>
+          {items.map(([title, description]) => (
+            <div className="device-task" key={title}>
               <span className="task-indicator">
                 <Check size={12} />
               </span>
               <div>
-                <b>{t}</b>
-                <span>{['View assigned work', 'Organize the day', 'Keep data in sync'][i]}</span>
+                <b>{title}</b>
+                <span>{description}</span>
               </div>
             </div>
           ))}
           <div className="device-schedule">
-            <span>ASSIGN</span>
+            <span>{suite ? 'PLAN' : 'WRITE'}</span>
             <i />
-            <span>SCHEDULE</span>
+            <span>{suite ? 'COLLABORATE' : 'MATCH'}</span>
             <i />
-            <span>SYNC</span>
+            <span>{suite ? 'DELIVER' : 'APPLY'}</span>
           </div>
           <div className="device-footer">
-            <span>Tasks</span>
-            <span>Calendar</span>
-            <span>Profile</span>
+            <span>{suite ? 'Workspace' : 'Resumes'}</span>
+            <span>{suite ? 'Team' : 'Applications'}</span>
+            <span>Settings</span>
           </div>
         </div>
       </div>
     );
+  }
   if (p.id === 'nami')
     return (
       <div className="product-cover desktop-cover">

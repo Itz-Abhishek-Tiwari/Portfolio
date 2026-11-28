@@ -266,31 +266,31 @@ export const initialContent: Content = {
   },
   projects: [
     {
-      id: 'wasalt',
-      title: 'Wasalt',
-      category: 'Mobile',
+      id: 'zsyio-suite',
+      title: 'Zsyio Suite',
+      category: 'Web',
       description:
-        'Contributed to a real estate mobile platform for Saudi Arabia. My work spans property discovery, location-based search, maps, caching, offline support, and core buying and auction modules.',
+        'A unified workspace for project management, collaborative docs, HR, sales, and recruiting, with shared sign-in and a consistent design system.',
       story:
-        'The application serves property seekers across Riyadh, Jeddah, Dammam, and Al-Khobar. I worked on location-based search and interactive map discovery, including nearby facilities such as schools, hospitals, mosques, and restaurants. My contributions also covered buying and selling, bidding, electronic auctions, real estate projects, and investment plans. Caching and offline support helped maintain a more reliable mobile experience.',
-      stack: 'React Native / TypeScript / Redux / REST APIs',
-      url: '',
+        'Zsyio brings six applications into one workspace: Flow for projects and sprint boards, Canvas for notes and documentation, People for attendance and timesheets, Console for identity and permissions, Pulse for sales pipelines, and Recruit for hiring. Shared authentication, granular role-based access, and reusable design tokens connect the suite.',
+      stack: 'Next.js / TypeScript / PostgreSQL / Prisma / Redux Toolkit',
+      url: 'https://github.com/Itz-Abhishek-Tiwari/zsyio-suit',
       slug: '',
       body: '',
       liveUrl: '',
-      githubUrl: '',
+      githubUrl: 'https://github.com/Itz-Abhishek-Tiwari/zsyio-suit',
       image: '',
       featured: true
     },
     {
-      id: 'mtp',
-      title: 'My Ticket Partner',
-      category: 'Mobile',
+      id: 'resume-studio',
+      title: 'Resume Studio',
+      category: 'Web',
       description:
-        'Contributed cross-platform task management and scheduling features, Redux state, API integration, and performance testing for field personnel.',
+        'An AI-assisted resume builder with live previews, customizable templates, job matching, PDF export, and an application tracker.',
       story:
-        'My work focused on the task-management and scheduling views used by field personnel. I contributed to development and debugging, supported senior developers with Redux state management, and integrated Axios-based API flows for task assignments. Performance testing across devices helped keep the interface responsive.',
-      stack: 'React Native / Redux / JavaScript',
+        'Resume Studio brings resume editing and job applications into one workflow. Import an existing resume, edit sections with a live preview, and customize typography, spacing, and colors across 24 templates. Claude and Gemini integrations support rewriting and tailoring against job descriptions, while the application tracker keeps roles, interview dates, and follow-ups together. Autosave and PDF export complete the editing workflow.',
+      stack: 'Next.js / TypeScript / Zustand / SQLite / Claude / Gemini',
       url: '',
       slug: '',
       body: '',
